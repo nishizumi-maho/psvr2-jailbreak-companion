@@ -9,7 +9,7 @@ Code adapted from [The-Graze/PSVR2-SteamVR-AutoLaunch](https://github.com/The-Gr
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for the full Apache-2.0 text, the specific files
 involved, and every other credit for this project.
 
-Copyright (c) 2026 PSVR2 Jailbreak Companion contributors.
+Copyright (c) 2026 Nishizumi PSVR2 Ignition contributors.
 
 ---
 

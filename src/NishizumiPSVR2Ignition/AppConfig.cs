@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace PSVR2JailbreakCompanion;
+namespace NishizumiPSVR2Ignition;
 
 /// <summary>
 /// Persisted user settings, stored as JSON at <see cref="AppPaths.ConfigFile"/>.
@@ -21,6 +21,13 @@ internal sealed class AppConfig
     public DateTime LastUpdateCheckUtc { get; set; } = DateTime.MinValue;
 
     public string? InstalledVr2jbTag { get; set; }
+
+    /// <summary>Whether the app should check GitHub Releases for newer versions of itself and
+    /// auto-install them. Uses the same <see cref="UpdateCheckIntervalHours"/> schedule as the
+    /// vr2jb update check.</summary>
+    public bool AutoUpdateApp { get; set; } = true;
+
+    public DateTime LastAppUpdateCheckUtc { get; set; } = DateTime.MinValue;
 
     /// <summary>Small grace period after the headset is detected before vr2jb is launched, to
     /// give the last USB interfaces time to finish enumerating.</summary>

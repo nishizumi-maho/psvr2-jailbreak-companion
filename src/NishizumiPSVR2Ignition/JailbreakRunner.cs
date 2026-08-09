@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace PSVR2JailbreakCompanion;
+namespace NishizumiPSVR2Ignition;
 
 internal enum JailbreakOutcome
 {

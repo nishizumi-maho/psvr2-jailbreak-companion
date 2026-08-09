@@ -6,12 +6,12 @@
     <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyName>PSVR2JailbreakCompanion</AssemblyName>
-    <RootNamespace>PSVR2JailbreakCompanion</RootNamespace>
-    <Version>0.1.0</Version>
-    <Company>PSVR2 Jailbreak Companion contributors</Company>
-    <Product>PSVR2 Jailbreak Companion</Product>
-    <Description>Tray companion that auto-manages vr2jb and auto-launches SteamVR when your PSVR2 wakes up.</Description>
+    <AssemblyName>NishizumiPSVR2Ignition</AssemblyName>
+    <RootNamespace>NishizumiPSVR2Ignition</RootNamespace>
+    <Version>0.2.0</Version>
+    <Company>Nishizumi</Company>
+    <Product>Nishizumi PSVR2 Ignition</Product>
+    <Description>Tray companion that auto-manages vr2jb, auto-launches SteamVR when your PSVR2 wakes up, and keeps itself updated from GitHub Releases.</Description>
     <InvariantGlobalization>true</InvariantGlobalization>
     <SelfContained>false</SelfContained>
   </PropertyGroup>

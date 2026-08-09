@@ -1,4 +1,4 @@
-namespace PSVR2JailbreakCompanion;
+namespace NishizumiPSVR2Ignition;
 
 internal static class Links
 {

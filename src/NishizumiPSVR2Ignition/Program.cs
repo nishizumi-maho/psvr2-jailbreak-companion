@@ -1,9 +1,9 @@
-namespace PSVR2JailbreakCompanion;
+namespace NishizumiPSVR2Ignition;
 
 internal static class Program
 {
     // Single-instance guard, same idea as PSVR2-SteamVR-AutoLaunch's Program.cs.
-    private const string MutexName = "Global\\PSVR2JailbreakCompanionMutex";
+    private const string MutexName = "Global\\NishizumiPSVR2IgnitionMutex";
 
     [STAThread]
     private static void Main()
@@ -14,7 +14,7 @@ internal static class Program
         if (!isNewInstance)
         {
             MessageBox.Show(
-                "PSVR2 Jailbreak Companion is already running in the system tray.",
+                "Nishizumi PSVR2 Ignition is already running in the system tray.",
                 "Already running", MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
         }

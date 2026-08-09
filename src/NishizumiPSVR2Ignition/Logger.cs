@@ -1,4 +1,4 @@
-namespace PSVR2JailbreakCompanion;
+namespace NishizumiPSVR2Ignition;
 
 /// <summary>
 /// Minimal rolling-file logger. There's no need for a full logging framework here - this app has
@@ -16,7 +16,7 @@ internal static class Logger
             if (_logFile is null)
             {
                 AppPaths.EnsureCreated();
-                _logFile = Path.Combine(AppPaths.LogsDir, $"companion-{DateTime.Now:yyyy-MM-dd}.log");
+                _logFile = Path.Combine(AppPaths.LogsDir, $"ignition-{DateTime.Now:yyyy-MM-dd}.log");
             }
 
             return _logFile;

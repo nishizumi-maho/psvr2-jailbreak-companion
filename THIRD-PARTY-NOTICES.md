@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-PSVR2 Jailbreak Companion is a derivative work that stitches together the ideas and, in one case,
+Nishizumi PSVR2 Ignition is a derivative work that stitches together the ideas and, in one case,
 adapted code from two existing open-source projects, plus orchestrates a third project's official
 release binaries without modifying or redistributing its source. This file gives full credit and
 reproduces every license this project is bound by.
@@ -12,7 +12,7 @@ reproduces every license this project is bound by.
   reproduced at <https://polyformproject.org/licenses/noncommercial/1.0.0>)
 - What was reused: the overall "run vr2jb, then launch SteamVR via `steam://rungameid/250820`,
   then run anything in an `extras` folder" flow from `psvr2.py` was reimplemented in C# as
-  [`src/PSVR2JailbreakCompanion/JailbreakRunner.cs`](src/PSVR2JailbreakCompanion/JailbreakRunner.cs).
+  [`src/NishizumiPSVR2Ignition/JailbreakRunner.cs`](src/NishizumiPSVR2Ignition/JailbreakRunner.cs).
   Because this is a new work based on psvr2tk-jb-starter, this whole repository is distributed
   under the same PolyForm Noncommercial License 1.0.0 as required by that license's "Changes and
   New Works License" clause.
@@ -27,7 +27,7 @@ Required Notice: Copyright ControllerEater (https://github.com/ControllerEater)
   WMI and matching the enumerated device's friendly name against the headset's last-enumerated
   USB interface ("PS VR2 Data 9") to detect the headset waking up, originally in `Program.cs`.
   It was adapted into
-  [`src/PSVR2JailbreakCompanion/HeadsetWatcher.cs`](src/PSVR2JailbreakCompanion/HeadsetWatcher.cs)
+  [`src/NishizumiPSVR2Ignition/HeadsetWatcher.cs`](src/NishizumiPSVR2Ignition/HeadsetWatcher.cs)
   with these changes: converted to async/await and this project's logging, the matched device
   names are now a configurable list instead of a single hardcoded string, and the SteamVR-launch
   responsibility was moved out into `JailbreakRunner.cs` so the watcher only detects and reports
@@ -221,7 +221,7 @@ Copyright (c) The-Graze (https://github.com/The-Graze)
 - No code from these projects is vendored, modified, or redistributed by this repository. This
   app downloads the official, unmodified `vr2jb` release asset directly from BnuuySolutions'
   GitHub Releases at runtime (see
-  [`src/PSVR2JailbreakCompanion/Vr2jbUpdater.cs`](src/PSVR2JailbreakCompanion/Vr2jbUpdater.cs))
+  [`src/NishizumiPSVR2Ignition/Vr2jbUpdater.cs`](src/NishizumiPSVR2Ignition/Vr2jbUpdater.cs))
   and simply invokes the resulting `vr2jb.exe`, the same way a user would by hand.
 - **Safety warning, reproduced from the vr2jb README:** jailbreaking carries a real risk of
   bricking your headset. BnuuySolutions states they have not seen bricked hardware in normal use

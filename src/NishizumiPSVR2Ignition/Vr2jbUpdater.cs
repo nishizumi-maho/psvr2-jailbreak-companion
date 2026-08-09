@@ -2,7 +2,7 @@ using System.IO.Compression;
 using System.Net.Http.Headers;
 using System.Text.Json;
 
-namespace PSVR2JailbreakCompanion;
+namespace NishizumiPSVR2Ignition;
 
 internal sealed record UpdateResult(bool Updated, bool Available, string? Tag, string? Error);
 
@@ -23,7 +23,8 @@ internal sealed class Vr2jbUpdater
     private static HttpClient CreateHttpClient()
     {
         var client = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
-        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("PSVR2JailbreakCompanion", "0.1"));
+        client.DefaultRequestHeaders.UserAgent.Add(
+            new ProductInfoHeaderValue("NishizumiPSVR2Ignition", SelfUpdater.CurrentVersion.ToString()));
         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
         return client;
     }

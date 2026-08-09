@@ -1,6 +1,6 @@
 using Microsoft.Win32;
 
-namespace PSVR2JailbreakCompanion;
+namespace NishizumiPSVR2Ignition;
 
 /// <summary>
 /// Registers/unregisters the app in the per-user "Run" registry key so it starts silently in the
@@ -9,7 +9,7 @@ namespace PSVR2JailbreakCompanion;
 internal static class StartupManager
 {
     private const string RunKeyPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    private const string ValueName = "PSVR2JailbreakCompanion";
+    private const string ValueName = "NishizumiPSVR2Ignition";
 
     public static bool IsEnabled()
     {

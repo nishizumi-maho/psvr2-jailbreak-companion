@@ -1,9 +1,9 @@
-# PSVR2 Jailbreak Companion
+# Nishizumi PSVR2 Ignition
 
 A Windows tray app that watches for your PSVR2 headset to wake up over USB and automatically runs
 [`vr2jb`](https://github.com/BnuuySolutions/vr2jb) and launches SteamVR for you - no manual click
-required. It also keeps `vr2jb` itself downloaded and up to date, so there's nothing to unzip by
-hand either.
+required. It also keeps `vr2jb` itself downloaded and up to date, and keeps *itself* up to date
+too, so there's nothing to unzip or redownload by hand, ever.
 
 This project merges two existing tools into one:
 
@@ -47,7 +47,8 @@ headset's USB devices to appear, and only then runs the jailbreak + launches Ste
    rare, higher-risk step that deserves your full attention.
 2. **Automatic, done by this app, once installed:** downloads the latest `vr2jb` release straight
    from [BnuuySolutions' GitHub releases](https://github.com/BnuuySolutions/vr2jb/releases) and
-   keeps it updated in the background.
+   keeps it updated in the background - and does the same for itself, see
+   [Self-updating](#self-updating) below.
 3. **Automatic, every time you turn your headset on:** detects the headset over USB, waits a few
    seconds for it to finish enumerating, runs `vr2jb` (the same repeatable, non-persistent jailbreak
    step described on the wiki), and launches SteamVR (`steam://rungameid/250820`).
@@ -55,11 +56,32 @@ headset's USB devices to appear, and only then runs the jailbreak + launches Ste
    notification linking back to the instructions - it can't actually check your headset's firmware
    version, so treat this as a hint, not a diagnosis.
 
+## Self-updating
+
+Nishizumi PSVR2 Ignition checks this repository's [GitHub Releases](../../releases) on the same
+schedule it uses for `vr2jb` (every 12 hours by default, plus once at startup and once whenever the
+headset connects). When it finds a release tagged with a newer version than the one currently
+running, it:
+
+1. Downloads the new single-file `.exe` asset for that release.
+2. Hands off to a small helper script that waits for the app to close, overwrites the running exe
+   on disk with the new one, relaunches it, and cleans up after itself.
+3. Exits, so the relaunch picks up the new version - the whole thing takes a couple of seconds and
+   shows a tray notification before it happens.
+
+This is on by default and needs nothing from you, but can be triggered manually from **Check for
+app updates now** in the tray menu, or turned off by setting `AutoUpdateApp` to `false` in
+`config.json` (see [Installing](#installing) below for where that lives). Because the update check
+looks at *this* repo's releases, publishing a new version just means tagging a release here with an
+asset named `NishizumiPSVR2Ignition-v{version}-win-x64.exe` (matching the `<Version>` in
+[the .csproj](src/NishizumiPSVR2Ignition/NishizumiPSVR2Ignition.csproj)) and bumping that version
+for the next release.
+
 ## Installing
 
 1. Grab the latest build from [Releases](../../releases), or build it yourself (see
    [Building from source](#building-from-source)).
-2. Run `PSVR2JailbreakCompanion.exe`. It installs itself to your tray and starts with Windows by
+2. Run `NishizumiPSVR2Ignition.exe`. It installs itself to your tray and starts with Windows by
    default (toggle this from the tray menu any time).
 3. Follow the welcome dialog: if you haven't jailbroken your headset yet, read the linked
    instructions first and do that before relying on this app.
@@ -67,13 +89,15 @@ headset's USB devices to appear, and only then runs the jailbreak + launches Ste
 
 All app data (the downloaded `vr2jb`, logs, config, and an `extras` folder for anything else you
 want launched alongside SteamVR - `.lnk` shortcuts work well) lives under
-`%LOCALAPPDATA%\PSVR2JailbreakCompanion`, reachable from the tray menu.
+`%LOCALAPPDATA%\NishizumiPSVR2Ignition`, reachable from the tray menu.
 
 ### Tray menu
 
 - **Run jailbreak now** - manually trigger the same procedure the headset-detected event triggers,
   useful for testing.
-- **Check for vr2jb updates now** - force an immediate update check.
+- **Check for vr2jb updates now** - force an immediate `vr2jb` update check.
+- **Check for app updates now** - force an immediate check for a newer version of this app itself
+  (see [Self-updating](#self-updating)).
 - **Open vr2jb / extras / logs folder** - quick access to the relevant folders.
 - **Initial jailbreak instructions (wiki)** - opens the official guide.
 - **Start with Windows** - toggles the registry `Run` entry.
@@ -85,7 +109,7 @@ Requires the [.NET 8 SDK](https://dotnet.microsoft.com/download) on Windows.
 
 ```bash
 git clone <this-repo-url>
-cd src/PSVR2JailbreakCompanion
+cd src/NishizumiPSVR2Ignition
 dotnet publish -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true
 ```
 
@@ -93,13 +117,15 @@ The published exe will be under `bin\Release\net8.0-windows\win-x64\publish\`.
 
 ## Project layout
 
-- [`src/PSVR2JailbreakCompanion/HeadsetWatcher.cs`](src/PSVR2JailbreakCompanion/HeadsetWatcher.cs) -
+- [`src/NishizumiPSVR2Ignition/HeadsetWatcher.cs`](src/NishizumiPSVR2Ignition/HeadsetWatcher.cs) -
   USB detection, adapted from PSVR2-SteamVR-AutoLaunch.
-- [`src/PSVR2JailbreakCompanion/JailbreakRunner.cs`](src/PSVR2JailbreakCompanion/JailbreakRunner.cs) -
+- [`src/NishizumiPSVR2Ignition/JailbreakRunner.cs`](src/NishizumiPSVR2Ignition/JailbreakRunner.cs) -
   runs `vr2jb`, launches SteamVR, runs `extras`, based on psvr2tk-jb-starter's `psvr2.py`.
-- [`src/PSVR2JailbreakCompanion/Vr2jbUpdater.cs`](src/PSVR2JailbreakCompanion/Vr2jbUpdater.cs) -
-  new: downloads/updates `vr2jb` from GitHub Releases automatically.
-- [`src/PSVR2JailbreakCompanion/TrayApplicationContext.cs`](src/PSVR2JailbreakCompanion/TrayApplicationContext.cs) -
+- [`src/NishizumiPSVR2Ignition/Vr2jbUpdater.cs`](src/NishizumiPSVR2Ignition/Vr2jbUpdater.cs) -
+  downloads/updates `vr2jb` from GitHub Releases automatically.
+- [`src/NishizumiPSVR2Ignition/SelfUpdater.cs`](src/NishizumiPSVR2Ignition/SelfUpdater.cs) -
+  downloads/updates this app itself from this repo's GitHub Releases automatically.
+- [`src/NishizumiPSVR2Ignition/TrayApplicationContext.cs`](src/NishizumiPSVR2Ignition/TrayApplicationContext.cs) -
   ties it all together: tray icon, menu, debouncing, first-run flow.
 
 ## Platform

@@ -1,4 +1,4 @@
-namespace PSVR2JailbreakCompanion;
+namespace NishizumiPSVR2Ignition;
 
 /// <summary>
 /// A small, reusable dialog used both for the first-run welcome screen and for the "vr2jb just
@@ -79,7 +79,7 @@ internal sealed class GuidanceForm : Form
     public static void ShowWelcome(Action onConfirmedInitialJailbreak)
     {
         var form = new GuidanceForm(
-            "Welcome to PSVR2 Jailbreak Companion",
+            "Welcome to Nishizumi PSVR2 Ignition",
             "This app will sit quietly in your system tray. Every time it sees your PSVR2 " +
             "headset wake up over USB, it will automatically run vr2jb and then launch SteamVR " +
             "for you - no more manually clicking anything after you turn the headset on.\n\n" +

@@ -5,7 +5,7 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{1716C5EC-C2FD-4AAA-A17C-AB8121DAEBD2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PSVR2JailbreakCompanion", "src\PSVR2JailbreakCompanion\PSVR2JailbreakCompanion.csproj", "{32C496EE-55A9-4AA4-BCD1-20708D2DA635}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NishizumiPSVR2Ignition", "src\NishizumiPSVR2Ignition\NishizumiPSVR2Ignition.csproj", "{32C496EE-55A9-4AA4-BCD1-20708D2DA635}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

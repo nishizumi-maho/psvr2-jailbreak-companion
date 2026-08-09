@@ -1,6 +1,6 @@
 using System.Management;
 
-namespace PSVR2JailbreakCompanion;
+namespace NishizumiPSVR2Ignition;
 
 /// <summary>
 /// Watches for the PSVR2 headset waking up over USB and raises <see cref="HeadsetConnected"/>.
