@@ -18,10 +18,13 @@ internal sealed class SelfUpdater
 {
     private const string ReleasesApiUrl =
         "https://api.github.com/repos/nishizumi-maho/psvr2-jailbreak-companion/releases/latest";
-    private static readonly HttpClient Http = CreateHttpClient();
 
+    // Must come before Http below - CreateHttpClient() reads CurrentVersion, and static field
+    // initializers run in declaration order, so this would otherwise still be null when read.
     public static Version CurrentVersion { get; } =
         Assembly.GetExecutingAssembly().GetName().Version ?? new Version(0, 0, 0);
+
+    private static readonly HttpClient Http = CreateHttpClient();
 
     private static HttpClient CreateHttpClient()
     {

@@ -14,6 +14,7 @@
     <Description>Tray companion that auto-manages vr2jb, auto-launches SteamVR when your PSVR2 wakes up, and keeps itself updated from GitHub Releases.</Description>
     <InvariantGlobalization>true</InvariantGlobalization>
     <SelfContained>false</SelfContained>
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
