@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>PSVR2JailbreakCompanion</AssemblyName>
+    <RootNamespace>PSVR2JailbreakCompanion</RootNamespace>
+    <Version>0.1.0</Version>
+    <Company>PSVR2 Jailbreak Companion contributors</Company>
+    <Product>PSVR2 Jailbreak Companion</Product>
+    <Description>Tray companion that auto-manages vr2jb and auto-launches SteamVR when your PSVR2 wakes up.</Description>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Management" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>
