@@ -3,6 +3,9 @@
 [Oo]bj/
 *.user
 
+## Packaged release binaries (attached to GitHub Releases instead)
+/dist/
+
 ## Visual Studio / Rider
 .vs/
 .idea/
