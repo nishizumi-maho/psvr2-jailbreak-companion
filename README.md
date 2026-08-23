@@ -1,4 +1,5 @@
-# Nishizumi PSVR2 Ignition
+# PSVR2-AutoLaunch-and-Jailbreak-NOT-Ignition
+
 
 A Windows tray app that watches for your PSVR2 headset to wake up over USB and automatically runs
 [`vr2jb`](https://github.com/BnuuySolutions/vr2jb) and launches SteamVR for you - no manual click
